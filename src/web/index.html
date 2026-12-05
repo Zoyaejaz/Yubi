@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvestFlow Control Room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b4a'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' fill='none' stroke='%2337d6a6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--brand)"/><path d="M6 22l6-7 5 4 9-11" fill="none" stroke="#37d6a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1>InvestFlow</h1><span>Autonomous portfolio control room</span></div>
+  </div>
+  <nav id="tabs" aria-label="Sections">
+    <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#accounts" data-tab="accounts">Accounts</a>
+    <a href="#lab" data-tab="lab">Compliance Lab</a>
+    <a href="#stress" data-tab="stress">Stress &amp; Scenarios</a>
+    <a href="#audit" data-tab="audit">Audit Trail</a>
+    <a href="#invariants" data-tab="invariants">Invariants</a>
+  </nav>
+  <div class="top-right">
+    <span class="chip sim">SIMULATION · NO LIVE TRADING</span>
+    <button id="theme" class="icon" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<form id="controls" class="controls" autocomplete="off">
+  <label>Days <input name="days" type="number" min="30" max="1008" value="504"></label>
+  <label>Accounts <input name="clients" type="number" min="1" max="250" value="50"></label>
+  <label>Seed <input name="seed" type="number" min="0" value="7"></label>
+  <label>Scenario
+    <select name="scenario">
+      <option value="baseline">Baseline</option>
+      <option value="equity_crash">Equity crash</option>
+      <option value="interest_rate_shock">Interest-rate shock</option>
+      <option value="credit_downgrade">Credit downgrade</option>
+      <option value="liquidity_crisis">Liquidity crisis</option>
+      <option value="sudden_withdrawal">Sudden withdrawal</option>
+    </select>
+  </label>
+  <details class="adv">
+    <summary>Tighten constraints live</summary>
+    <div class="adv-grid">
+      <label>Fee (bps) <input name="cost_bps" type="number" step="0.5" min="0" max="100" placeholder="policy"></label>
+      <label>Min cash (≥) <input name="min_cash" type="number" step="0.01" min="0" max="0.5" placeholder="policy"></label>
+      <label>Equity cap (≤) <input name="equity_cap" type="number" step="0.05" min="0" max="1" placeholder="policy"></label>
+    </div>
+  </details>
+  <button class="primary" type="submit" id="run">Run simulation</button>
+  <span id="runinfo" class="muted"></span>
+</form>
+
+<main id="view" aria-live="polite"></main>
+<footer>Synthetic, seeded market data — results are benchmark outputs, not investment advice. Only the independent compliance gate can authorise a trade; this UI never executes anything.</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
