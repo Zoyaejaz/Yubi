@@ -1,0 +1,4 @@
+# Optional dashboard dependency; the core Docker evaluator uses Python's standard library only.
+streamlit==1.41.1
+# Test tooling for local development.
+pytest==8.3.4

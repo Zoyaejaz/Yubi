@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "investflow"
+version = "0.2.0"
+description = "Deterministic multi-agent autonomous portfolio management simulator"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dashboard = ["streamlit==1.41.1"]
+test = ["pytest==8.3.4"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["audit", "auditchain", "cli", "compliance", "dashboard", "evaluate", "execution", "fuzz", "invariants", "market", "metrics", "models", "optimizer", "profiles", "server", "service", "simulation", "strategies", "stress"]
+
+[tool.setuptools.package-data]
+"*" = ["web/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
